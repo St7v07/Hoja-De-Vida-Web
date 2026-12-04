@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio & Hoja de Vida | Jhon Estiven Ortiz Martínez</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Rastreador visual del puntero -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Barra de navegación superior -->
+  <nav class="navbar">
+    <div class="nav-marca">St7v07<span>.dev</span></div>
+
+    <button class="btn-hamburguesa" id="btnMenu" type="button" aria-label="Abrir menú">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#perfil">Perfil & Formación</a></li>
+      <li><a href="#repositorios">Repositorios</a></li>
+
+      <!-- Menú Desplegable Superior -->
+      <li class="dropdown" id="dropdownProyectos">
+        <button class="dropdown-btn" id="dropdownToggle" type="button">
+          Acceso Rápido <span class="flecha">▾</span>
+        </button>
+        <ul class="dropdown-menu" id="dropdownMenu">
+          <li><a href="#destacados">⭐ Proyectos Destacados</a></li>
+          <li><a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">🎵 Base-De-Datos-v2</a></li>
+          <li><a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">🧮 Calculadora-Avanzada-v2</a></li>
+          <li><a href="https://github.com/St7v07/Base-De-Datos" target="_blank">🗄️ Base-De-Datos</a></li>
+          <li><a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">📝 Mi-Primer-Formulario</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#contacto">Comentarios</a></li>
+      <li><a href="#descargar-cv">CV PDF</a></li>
+    </ul>
+
+    <!-- Control de Sonido (Carpeta medios/musica.mp3) -->
+    <div class="audio-player">
+  <audio id="audioFondo" controls loop preload="auto" style="height: 32px; max-width: 210px;">
+    <source src="medios/musica.mp3" type="audio/mpeg">
+    <source src="medios/musica.ogg" type="audio/ogg">
+    <source src="medios/musica.m4a" type="audio/mp4">
+    Tu navegador no soporta el audio.
+  </audio>
+</div>
+  </nav>
+
+  <main class="contenedor">
+    <!-- SECCIÓN 1: PRESENTACIÓN Y FOTO CONTROLADA -->
+    <header id="inicio" class="hero">
+      <div class="hero-foto-box">
+        <img
+          src="medios/perfil.jpg"
+          alt="Jhon Estiven Ortiz Martínez"
+          class="foto-perfil"
+          width="170"
+          height="170"
+          onerror="this.src='https://ui-avatars.com/api/?name=Jhon+Estiven+Ortiz&background=131c31&color=38bdf8&size=200&bold=true';"
+        >
+        <span class="badge-estado">🟢 Disponible • ADSO SENA</span>
+      </div>
+
+      <div class="hero-info">
+        <span class="badge">Tecnólogo en Análisis y Desarrollo de Software</span>
+        <h1>Jhon Estiven Ortiz Martínez</h1>
+        <p class="ubicacion">📍 Girardot, Cundinamarca, Colombia</p>
+        <p class="resumen">
+          Desarrollador en formación enfocado en aplicaciones web con <strong>Python y Flask</strong>, bases de datos relacionales en <strong>SQL (MySQL / SQLite)</strong> e interfaces dinámicas en <strong>HTML5, CSS3 y JavaScript</strong>.
+        </p>
+
+        <div class="redes-grid">
+          <a href="https://github.com/St7v07" target="_blank" class="btn-red">💻 GitHub (@St7v07)</a>
+          <a href="https://www.linkedin.com/in/estiven-ortiz-611318416" target="_blank" class="btn-red">💼 LinkedIn</a>
+          <a href="https://www.instagram.com/st7v_07_" target="_blank" class="btn-red">📸 Instagram</a>
+          <a href="#descargar-cv" class="btn-primario">📄 Descargar CV PDF</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 2: SUBSECCIONES CON LISTAS DESPLEGABLES -->
+    <section id="perfil" class="seccion">
+      <h2>📌 Perfil Profesional, Stack y Formación</h2>
+      <p class="sub-instruccion">Haz clic en cada subsección para desplegar o contraer los detalles:</p>
+
+      <div class="acordeon-grupo">
+        <details class="acordeon-item" open>
+          <summary class="acordeon-titulo">
+            <span>1. Perfil Profesional y Enfoque de Desarrollo</span>
+            <span class="icono-toggle">▾</span>
+          </summary>
+          <div class="acordeon-contenido">
+            <p>
+              Aprendiz de <strong>Análisis y Desarrollo de Software (ADSO)</strong> en el SENA Girardot. Mi metodología parte del análisis de requerimientos y modelado de procesos (UML y BPMN 2.0) antes de programar, garantizando código limpio, bases de datos normalizadas y control de versiones estructurado en Git y GitHub.
+            </p>
+            <ul class="lista-ordenada">
+              <li><strong>Backend & Lógica:</strong> Desarrollo de servidores web, rutas, validaciones y lógica en Python y Flask.</li>
+              <li><strong>Bases de Datos:</strong> Diseño entidad-relación, consultas SQL y ORM con SQLAlchemy.</li>
+              <li><strong>Frontend Interactivo:</strong> Maquetación responsiva, eventos del DOM y formularios conectados a correo.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acordeon-item">
+          <summary class="acordeon-titulo">
+            <span>2. Habilidades Técnicas y Herramientas (Stack)</span>
+            <span class="icono-toggle">▾</span>
+          </summary>
+          <div class="acordeon-contenido">
+            <div class="subgrid-2">
+              <div class="sub-bloque">
+                <h4>Lenguajes y Frameworks</h4>
+                <ul class="lista-ordenada">
+                  <li>Python 3, Flask, Jinja2</li>
+                  <li>JavaScript (ES6+), DOM API</li>
+                  <li>HTML5 Semántico y CSS3</li>
+                  <li>SQL / TSQL</li>
+                </ul>
+              </div>
+              <div class="sub-bloque">
+                <h4>Bases de Datos y Entornos</h4>
+                <ul class="lista-ordenada">
+                  <li>MySQL, SQLite, SQLAlchemy</li>
+                  <li>Git, GitHub y GitHub Pages</li>
+                  <li>VS Code, Google Colab, MySQL Workbench</li>
+                  <li>Modelado UML y BPMN 2.0 (draw.io)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acordeon-item">
+          <summary class="acordeon-titulo">
+            <span>3. Formación Académica y Certificaciones (SENA)</span>
+            <span class="icono-toggle">▾</span>
+          </summary>
+          <div class="acordeon-contenido">
+            <ul class="lista-ordenada">
+              <li>
+                <strong>Tecnólogo en Análisis y Desarrollo de Software (ADSO)</strong> — SENA Girardot.<br>
+                <small>Análisis, diseño, desarrollo, pruebas e implantación de sistemas de información.</small>
+              </li>
+              <li>
+                <strong>Técnico en Refrigeración y Mantenimiento de Equipos de Aire Acondicionado</strong> — SENA Girardot.<br>
+                <small>Diagnóstico técnico de fallas eléctricas/mecánicas y mantenimiento preventivo.</small>
+              </li>
+              <li>
+                <strong>Formación Complementaria Certificada</strong> — SENA (Girardot y Nilo).<br>
+                <small>Excel avanzado, mantenimiento de equipos, trabajo seguro en alturas e inglés.</small>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: REPOSITORIOS EN SUBSECCIONES DESPLEGABLES -->
+    <section id="repositorios" class="seccion">
+      <div class="encabezado-flex">
+        <div>
+          <h2>📂 Portafolio de Repositorios en GitHub</h2>
+          <p class="sub-instruccion">Organizado por proyectos destacados y listado completo de repositorios.</p>
+        </div>
+        <a href="https://github.com/St7v07?tab=repositories" target="_blank" class="btn-red">
+          Ver perfil completo (@St7v07) ↗
+        </a>
+      </div>
+
+      <div id="destacados" class="subseccion-caja">
+        <h3>⭐ Repositorios Destacados (Principales)</h3>
+        <div class="grid-destacados">
+          <article class="card-proyecto">
+            <span class="tag">Full Stack • Python / Flask</span>
+            <h4>Base-De-Datos-v2</h4>
+            <p>Aplicación web de streaming musical con catálogo de canciones, audio y base de datos SQLite/SQLAlchemy.</p>
+            <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">Abrir repositorio →</a>
+          </article>
+
+          <article class="card-proyecto">
+            <span class="tag">Algoritmos • JavaScript</span>
+            <h4>Calculadora-Avanzada-v2</h4>
+            <p>Suite matemática interactiva en JavaScript y HTML/CSS que resuelve retos lógicos y operaciones avanzadas.</p>
+            <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">Abrir repositorio →</a>
+          </article>
+
+          <article class="card-proyecto">
+            <span class="tag">Bases de Datos • SQL</span>
+            <h4>Base-De-Datos</h4>
+            <p>Esquemas relacionales y consultas estructuradas compatibles con MySQL, SQLite, PostgreSQL y SQL Server.</p>
+            <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">Abrir repositorio →</a>
+          </article>
+
+          <article class="card-proyecto">
+            <span class="tag">Frontend • HTML5 / CSS3</span>
+            <h4>Mi-Primer-Formulario</h4>
+            <p>Formulario web responsivo estructurado para captura y validación de solicitudes técnicas.</p>
+            <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">Abrir repositorio →</a>
+          </article>
+        </div>
+      </div>
+
+      <details class="acordeon-item" open>
+        <summary class="acordeon-titulo">
+          <span>📋 Ver Lista Completa de Todos mis Repositorios (8)</span>
+          <span class="icono-toggle">▾</span>
+        </summary>
+        <div class="acordeon-contenido">
+          <ul class="lista-repos" id="listaTodosRepos">
+            <li>
+              <div>
+                <strong>Calculadora-Avanzada-v2</strong> <span>(JavaScript)</span>
+                <p>Calculadora interactiva y retos algorítmicos web.</p>
+              </div>
+              <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Base-De-Datos-v2</strong> <span>(Python / HTML / Flask)</span>
+                <p>App web de streaming musical con base de datos.</p>
+              </div>
+              <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Base-De-Datos</strong> <span>(TSQL / SQL)</span>
+                <p>Base de datos relacional multi-motor.</p>
+              </div>
+              <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Calculadora-Avanzada</strong> <span>(Jupyter Notebook / Python)</span>
+                <p>Ejercicios matemáticos y lógica computacional.</p>
+              </div>
+              <a href="https://github.com/St7v07/Calculadora-Avanzada" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Mi-Primer-Formulario</strong> <span>(HTML / CSS)</span>
+                <p>Formulario web de registro y captura de datos.</p>
+              </div>
+              <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Calculadora-De-Compras</strong> <span>(HTML / JavaScript)</span>
+                <p>Cálculo dinámico de presupuestos y compras.</p>
+              </div>
+              <a href="https://github.com/St7v07/Calculadora-De-Compras" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Mi-Segundo-Sitio-Web</strong> <span>(HTML / CSS)</span>
+                <p>Maquetación web estructurada por secciones.</p>
+              </div>
+              <a href="https://github.com/St7v07/Mi-Segundo-Sitio-Web" target="_blank">GitHub ↗</a>
+            </li>
+            <li>
+              <div>
+                <strong>Mi-Primer-Sitio-Web</strong> <span>(HTML)</span>
+                <p>Estructura base y etiquetas semánticas HTML.</p>
+              </div>
+              <a href="https://github.com/St7v07/Mi-Primer-Sitio-Web" target="_blank">GitHub ↗</a>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECCIÓN 4: FORMULARIO DE COMENTARIOS AL CORREO -->
+    <section id="contacto" class="seccion">
+      <h2>💬 Déjame un Comentario o Mensaje</h2>
+      <p class="sub-instruccion">El mensaje llegará directamente a <strong>ortizmartinezjhonestiven1@gmail.com</strong>.</p>
+
+      <form action="https://formsubmit.co/ortizmartinezjhonestiven1@gmail.com" method="POST" class="formulario-contacto">
+        <input type="hidden" name="_subject" value="Nuevo comentario desde Portafolio Web (St7v07)">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+
+        <div class="campo">
+          <label for="nombre">Tu Nombre</label>
+          <input type="text" id="nombre" name="Nombre" placeholder="Ej: Juan Camilo Muñoz" required>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Tu Correo Electrónico</label>
+          <input type="email" id="correo" name="Correo" placeholder="tu-correo@ejemplo.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="comentario">Comentario o Propuesta</label>
+          <textarea id="comentario" name="Comentario" rows="3" placeholder="Escribe aquí tu mensaje..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primario">Enviar Comentario ✉️</button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN 5: DESCARGA DIRECTA DE HOJA DE VIDA EN PDF -->
+    <section id="descargar-cv" class="seccion seccion-final">
+      <h2>📄 Hoja de Vida en Formato PDF</h2>
+      <p class="sub-instruccion">Descarga mi currículum vitae completo listo para imprimir o archivar.</p>
+      <a href="documentos/HV_Jhon_Estiven_Ortiz.pdf" download="HV_Jhon_Estiven_Ortiz.pdf" class="btn-primario btn-descarga">
+        ⬇️ Descargar Hoja de Vida (PDF)
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-redes">
+      <a href="https://github.com/St7v07" target="_blank">GitHub</a> •
+      <a href="https://www.linkedin.com/in/estiven-ortiz-611318416" target="_blank">LinkedIn</a> •
+      <a href="https://www.instagram.com/st7v_07_" target="_blank">Instagram</a> •
+      <a href="mailto:ortizmartinez
