@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. ENVÍO DIRECTO POR FORMSPREE (SIN OUTLOOK)
+  // 4. ENVÍO DIRECTO POR FORMSPREE (https://formspree.io/f/xjyrvnel)
   const formComentario = document.getElementById('formComentario');
   if (formComentario) {
     formComentario.addEventListener('submit', async (e) => {
@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
       boton.disabled = true;
       boton.textContent = 'Enviando mensaje...';
 
-      // PEGA AQUÍ TU ENLACE REAL DE FORMSPREE:
       const endpointFormspree = 'https://formspree.io/f/xjyrvnel';
 
       try {
@@ -121,7 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
           alert('¡Mensaje enviado! Llegó directamente a mi correo.');
           formComentario.reset();
         } else {
-          alert('No se pudo enviar. Asegúrate de reemplazar TU_CODIGO_AQUI por tu enlace de Formspree.');
+          const datosError = await respuesta.json().catch(() => ({}));
+          const detalle = datosError.errors ? datosError.errors.map(err => err.message).join(', ') : 'Verifica que tu formulario esté activo en Formspree.';
+          alert('No se pudo enviar: ' + detalle);
         }
       } catch {
         alert('Error de conexión al intentar enviar el mensaje.');
