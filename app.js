@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. RASTREO DE PUNTERO EN PANTALLA
+  // 1. RASTREO DE PUNTERO CON PUNTO Y HALO MORADO NEÓN
   const cursorGlow = document.getElementById('cursorGlow');
-  const cursorRing = document.getElementById('cursorRing');
+  const cursorDot = document.getElementById('cursorDot');
 
   window.addEventListener('mousemove', (e) => {
     const x = e.clientX;
@@ -11,15 +11,15 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorGlow.style.left = x + 'px';
       cursorGlow.style.top = y + 'px';
     }
-    if (cursorRing) {
-      cursorRing.style.left = x + 'px';
-      cursorRing.style.top = y + 'px';
+    if (cursorDot) {
+      cursorDot.style.left = x + 'px';
+      cursorDot.style.top = y + 'px';
     }
   });
 
   document.querySelectorAll('a, button, summary, input, textarea, .card-proyecto').forEach((el) => {
-    el.addEventListener('mouseenter', () => cursorRing && cursorRing.classList.add('activo'));
-    el.addEventListener('mouseleave', () => cursorRing && cursorRing.classList.remove('activo'));
+    el.addEventListener('mouseenter', () => cursorDot && cursorDot.classList.add('activo'));
+    el.addEventListener('mouseleave', () => cursorDot && cursorDot.classList.remove('activo'));
   });
 
   // 2. MENÚ DESPLEGABLE SUPERIOR Y MÓVIL
@@ -40,31 +40,64 @@ document.addEventListener('DOMContentLoaded', () => {
     btnMenu.addEventListener('click', () => navLinks.classList.toggle('activo'));
   }
 
-  // 3. REPRODUCTOR DE AUDIO (medios/musica.mp3)
+  // 3. REPRODUCCIÓN AUTOMÁTICA DE MÚSICA AL ABRIR LA PÁGINA
   const audio = document.getElementById('audioFondo');
   const btnAudio = document.getElementById('btnAudio');
   const controlVolumen = document.getElementById('controlVolumen');
 
   if (audio && btnAudio) {
+    audio.volume = controlVolumen ? parseFloat(controlVolumen.value) : 0.45;
+
+    const actualizarBotonAudio = (reproduciendo) => {
+      if (reproduciendo) {
+        btnAudio.innerHTML = '🔊 <span>Sonando</span>';
+      } else {
+        btnAudio.innerHTML = '🔇 <span>Activar música</span>';
+      }
+    };
+
+    const iniciarAudioAutomatico = async () => {
+      try {
+        await audio.play();
+        actualizarBotonAudio(true);
+      } catch {
+        // Si el navegador bloquea el autoplay inicial, inicia en el primer toque o clic del usuario
+        actualizarBotonAudio(false);
+        const desbloquearEnInteraccion = async () => {
+          try {
+            await audio.play();
+            actualizarBotonAudio(true);
+            document.removeEventListener('click', desbloquearEnInteraccion);
+            document.removeEventListener('touchstart', desbloquearEnInteraccion);
+          } catch {
+            // El usuario puede pulsar el botón manualmente
+          }
+        };
+        document.addEventListener('click', desbloquearEnInteraccion, { once: true });
+        document.addEventListener('touchstart', desbloquearEnInteraccion, { once: true });
+      }
+    };
+
+    iniciarAudioAutomatico();
+
     if (controlVolumen) {
-      audio.volume = parseFloat(controlVolumen.value);
       controlVolumen.addEventListener('input', (e) => {
         audio.volume = parseFloat(e.target.value);
       });
     }
 
-    btnAudio.addEventListener('click', async () => {
+    btnAudio.addEventListener('click', async (e) => {
+      e.stopPropagation();
       try {
         if (audio.paused) {
           await audio.play();
-          btnAudio.innerHTML = '🔊 <span>Pausar</span>';
+          actualizarBotonAudio(true);
         } else {
           audio.pause();
-          btnAudio.innerHTML = '🔇 <span>Sonido</span>';
+          actualizarBotonAudio(false);
         }
       } catch (err) {
-        console.error('Fallo al reproducir audio:', err);
-        alert('Error de audio: ' + err.message + '\nRevisa que exista medios/musica.mp3');
+        alert('No se pudo reproducir medios/musica.mp3: ' + err.message);
       }
     });
   }

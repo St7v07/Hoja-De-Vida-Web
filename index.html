@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Rastreador visual del puntero -->
+  <!-- Rastreador visual del cursor con punto y halo neón -->
   <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
 
   <!-- Barra de navegación superior -->
   <nav class="navbar">
@@ -40,30 +40,29 @@
       <li><a href="#descargar-cv">CV PDF</a></li>
     </ul>
 
-    <!-- Control de Sonido (Carpeta medios/musica.mp3) -->
+    <!-- Control de Sonido (Reproducción automática + control manual) -->
     <div class="audio-player">
-  <audio id="audioFondo" controls loop preload="auto" style="height: 32px; max-width: 210px;">
-    <source src="medios/musica.mp3" type="audio/mpeg">
-    <source src="medios/musica.ogg" type="audio/ogg">
-    <source src="medios/musica.m4a" type="audio/mp4">
-    Tu navegador no soporta el audio.
-  </audio>
-</div>
+      <button id="btnAudio" class="btn-audio" type="button" title="Reproducir o pausar música">
+        🔊 <span id="textoAudio">Sonando</span>
+      </button>
+      <input type="range" id="controlVolumen" min="0" max="1" step="0.05" value="0.45" title="Volumen">
+      <audio id="audioFondo" src="medios/musica.mp3" autoplay loop preload="auto"></audio>
+    </div>
   </nav>
 
   <main class="contenedor">
-    <!-- SECCIÓN 1: PRESENTACIÓN Y FOTO CONTROLADA -->
+    <!-- SECCIÓN 1: PRESENTACIÓN Y FOTO -->
     <header id="inicio" class="hero">
       <div class="hero-foto-box">
         <img
           src="medios/perfil.jpg"
           alt="Jhon Estiven Ortiz Martínez"
           class="foto-perfil"
-          width="170"
-          height="170"
-          onerror="this.src='https://ui-avatars.com/api/?name=Jhon+Estiven+Ortiz&background=131c31&color=38bdf8&size=200&bold=true';"
+          width="175"
+          height="175"
+          onerror="this.src='https://ui-avatars.com/api/?name=Jhon+Estiven+Ortiz&background=120d1d&color=c084fc&size=200&bold=true';"
         >
-        <span class="badge-estado">🟢 Disponible • ADSO SENA</span>
+        <span class="badge-estado">🟣 Disponible • ADSO SENA</span>
       </div>
 
       <div class="hero-info">
@@ -71,7 +70,7 @@
         <h1>Jhon Estiven Ortiz Martínez</h1>
         <p class="ubicacion">📍 Girardot, Cundinamarca, Colombia</p>
         <p class="resumen">
-          Desarrollador en formación enfocado en aplicaciones web con <strong>Python y Flask</strong>, bases de datos relacionales en <strong>SQL (MySQL / SQLite)</strong> e interfaces dinámicas en <strong>HTML5, CSS3 y JavaScript</strong>.
+          Desarrollador en formación enfocado en aplicaciones web con <strong>Python y Flask</strong>, bases de datos relacionales en <strong>SQL (MySQL / SQLite)</strong> e interfaces modernas y responsivas en <strong>HTML5, CSS3 y JavaScript</strong>.
         </p>
 
         <div class="redes-grid">
@@ -83,10 +82,10 @@
       </div>
     </header>
 
-    <!-- SECCIÓN 2: SUBSECCIONES CON LISTAS DESPLEGABLES -->
+    <!-- SECCIÓN 2: SUBSECCIONES DESPLEGABLES -->
     <section id="perfil" class="seccion">
       <h2>📌 Perfil Profesional, Stack y Formación</h2>
-      <p class="sub-instruccion">Haz clic en cada subsección para desplegar o contraer los detalles:</p>
+      <p class="sub-instruccion">Haz clic en cada bloque para desplegar o contraer los detalles:</p>
 
       <div class="acordeon-grupo">
         <details class="acordeon-item" open>
@@ -160,12 +159,12 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 3: REPOSITORIOS EN SUBSECCIONES DESPLEGABLES -->
+    <!-- SECCIÓN 3: REPOSITORIOS DESTACADOS Y LISTA COMPLETA -->
     <section id="repositorios" class="seccion">
       <div class="encabezado-flex">
         <div>
           <h2>📂 Portafolio de Repositorios en GitHub</h2>
-          <p class="sub-instruccion">Organizado por proyectos destacados y listado completo de repositorios.</p>
+          <p class="sub-instruccion">Cada proyecto destaca su arquitectura, lenguaje y propósito técnico.</p>
         </div>
         <a href="https://github.com/St7v07?tab=repositories" target="_blank" class="btn-red">
           Ver perfil completo (@St7v07) ↗
@@ -176,31 +175,39 @@
         <h3>⭐ Repositorios Destacados (Principales)</h3>
         <div class="grid-destacados">
           <article class="card-proyecto">
-            <span class="tag">Full Stack • Python / Flask</span>
-            <h4>Base-De-Datos-v2</h4>
-            <p>Aplicación web de streaming musical con catálogo de canciones, audio y base de datos SQLite/SQLAlchemy.</p>
-            <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">Abrir repositorio →</a>
+            <div>
+              <span class="tag">Full Stack • Python / Flask</span>
+              <h4>Base-De-Datos-v2</h4>
+              <p><strong>Lo destacado:</strong> Integra servidor backend en Flask con persistencia en SQLite mediante SQLAlchemy para gestionar pistas de audio, álbumes y reproducción dinámica en tiempo real.</p>
+            </div>
+            <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">Explorar código →</a>
           </article>
 
           <article class="card-proyecto">
-            <span class="tag">Algoritmos • JavaScript</span>
-            <h4>Calculadora-Avanzada-v2</h4>
-            <p>Suite matemática interactiva en JavaScript y HTML/CSS que resuelve retos lógicos y operaciones avanzadas.</p>
-            <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">Abrir repositorio →</a>
+            <div>
+              <span class="tag">Algoritmos • JavaScript ES6</span>
+              <h4>Calculadora-Avanzada-v2</h4>
+              <p><strong>Lo destacado:</strong> Transforma 20 retos de lógica matemática en una suite web interactiva con validación instantánea en el navegador y manipulación limpia del DOM sin recargar.</p>
+            </div>
+            <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">Explorar código →</a>
           </article>
 
           <article class="card-proyecto">
-            <span class="tag">Bases de Datos • SQL</span>
-            <h4>Base-De-Datos</h4>
-            <p>Esquemas relacionales y consultas estructuradas compatibles con MySQL, SQLite, PostgreSQL y SQL Server.</p>
-            <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">Abrir repositorio →</a>
+            <div>
+              <span class="tag">Arquitectura SQL • Multi-motor</span>
+              <h4>Base-De-Datos</h4>
+              <p><strong>Lo destacado:</strong> Implementa modelos relacionales normalizados, claves foráneas y consultas complejas compatibles con MySQL, SQLite, PostgreSQL y SQL Server.</p>
+            </div>
+            <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">Explorar código →</a>
           </article>
 
           <article class="card-proyecto">
-            <span class="tag">Frontend • HTML5 / CSS3</span>
-            <h4>Mi-Primer-Formulario</h4>
-            <p>Formulario web responsivo estructurado para captura y validación de solicitudes técnicas.</p>
-            <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">Abrir repositorio →</a>
+            <div>
+              <span class="tag">Frontend & UX • HTML5 / CSS3</span>
+              <h4>Mi-Primer-Formulario</h4>
+              <p><strong>Lo destacado:</strong> Estructura captura de datos de clientes y soporte técnico con controles semánticos accesibles, validación nativa y diseño adaptable a pantallas móviles.</p>
+            </div>
+            <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">Explorar código →</a>
           </article>
         </div>
       </div>
@@ -215,56 +222,56 @@
             <li>
               <div>
                 <strong>Calculadora-Avanzada-v2</strong> <span>(JavaScript)</span>
-                <p>Calculadora interactiva y retos algorítmicos web.</p>
+                <p>Destaca por su motor de cálculo modular en JavaScript puro y validación inmediata de entradas matemáticas.</p>
               </div>
               <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Base-De-Datos-v2</strong> <span>(Python / HTML / Flask)</span>
-                <p>App web de streaming musical con base de datos.</p>
+                <p>Destaca por conectar rutas dinámicas de Flask con base de datos SQLite y carátulas multimedia.</p>
               </div>
               <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Base-De-Datos</strong> <span>(TSQL / SQL)</span>
-                <p>Base de datos relacional multi-motor.</p>
+                <p>Destaca por su estructura relacional completa de tablas, relaciones y consultas analíticas multi-motor.</p>
               </div>
               <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Calculadora-Avanzada</strong> <span>(Jupyter Notebook / Python)</span>
-                <p>Ejercicios matemáticos y lógica computacional.</p>
+                <p>Destaca por el uso de ciclos, condicionales y pruebas unitarias con <code>assert</code> para verificar cada algoritmo.</p>
               </div>
               <a href="https://github.com/St7v07/Calculadora-Avanzada" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Mi-Primer-Formulario</strong> <span>(HTML / CSS)</span>
-                <p>Formulario web de registro y captura de datos.</p>
+                <p>Destaca por la organización clara de campos de registro, etiquetas accesibles y estilos limpios en CSS.</p>
               </div>
               <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Calculadora-De-Compras</strong> <span>(HTML / JavaScript)</span>
-                <p>Cálculo dinámico de presupuestos y compras.</p>
+                <p>Destaca por el cálculo automático de subtotales, cantidades y totales sin decimales innecesarios.</p>
               </div>
               <a href="https://github.com/St7v07/Calculadora-De-Compras" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Mi-Segundo-Sitio-Web</strong> <span>(HTML / CSS)</span>
-                <p>Maquetación web estructurada por secciones.</p>
+                <p>Destaca por la evolución en distribución de contenedores, tipografía y jerarquía visual entre secciones.</p>
               </div>
               <a href="https://github.com/St7v07/Mi-Segundo-Sitio-Web" target="_blank">GitHub ↗</a>
             </li>
             <li>
               <div>
                 <strong>Mi-Primer-Sitio-Web</strong> <span>(HTML)</span>
-                <p>Estructura base y etiquetas semánticas HTML.</p>
+                <p>Destaca como base fundamental de etiquetado semántico HTML5 y estructuración ordenada de documentos web.</p>
               </div>
               <a href="https://github.com/St7v07/Mi-Primer-Sitio-Web" target="_blank">GitHub ↗</a>
             </li>
@@ -276,12 +283,13 @@
     <!-- SECCIÓN 4: FORMULARIO DE COMENTARIOS AL CORREO -->
     <section id="contacto" class="seccion">
       <h2>💬 Déjame un Comentario o Mensaje</h2>
-      <p class="sub-instruccion">El mensaje llegará directamente a <strong>ortizmartinezjhonestiven1@gmail.com</strong>.</p>
+      <p class="sub-instruccion">Al enviar el formulario, llegará una copia directa a <strong>ortizmartinezjhonestiven1@gmail.com</strong>.</p>
 
       <form action="https://formsubmit.co/ortizmartinezjhonestiven1@gmail.com" method="POST" class="formulario-contacto">
         <input type="hidden" name="_subject" value="Nuevo comentario desde Portafolio Web (St7v07)">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_autoresponse" value="¡Gracias por escribirme! He recibido tu comentario en mi portafolio web y te responderé pronto. — Jhon Estiven Ortiz Martínez">
 
         <div class="campo">
           <label for="nombre">Tu Nombre</label>
@@ -298,7 +306,7 @@
           <textarea id="comentario" name="Comentario" rows="3" placeholder="Escribe aquí tu mensaje..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-primario">Enviar Comentario ✉️</button>
+        <button type="submit" class="btn-primario">Enviar Comentario a mi Correo ✉️</button>
       </form>
     </section>
 
@@ -317,4 +325,11 @@
       <a href="https://github.com/St7v07" target="_blank">GitHub</a> •
       <a href="https://www.linkedin.com/in/estiven-ortiz-611318416" target="_blank">LinkedIn</a> •
       <a href="https://www.instagram.com/st7v_07_" target="_blank">Instagram</a> •
-      <a href="mailto:ortizmartinez
+      <a href="mailto:ortizmartinezjhonestiven1@gmail.com">Correo</a>
+    </div>
+    <p>Jhon Estiven Ortiz Martínez (@St7v07) • Girardot, Cundinamarca, Colombia</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
