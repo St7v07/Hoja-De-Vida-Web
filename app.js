@@ -101,22 +101,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. ENVÍO DIRECTO DE COMENTARIO AL CORREO (SIN DEPENDER DE SERVIDORES EXTERNOS)
+  // 4. ENVÍO DIRECTO DE COMENTARIO AL CORREO SIN ABRIR OUTLOOK
   const formComentario = document.getElementById('formComentario');
   if (formComentario) {
-    formComentario.addEventListener('submit', (e) => {
+    formComentario.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nombre = document.getElementById('nombre').value.trim();
-      const correo = document.getElementById('correo').value.trim();
-      const comentario = document.getElementById('comentario').value.trim();
+      const boton = formComentario.querySelector('button[type="submit"]');
+      const textoOriginal = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = 'Enviando mensaje...';
 
-      const asunto = encodeURIComponent(`Nuevo comentario en Portafolio Web de ${nombre}`);
-      const cuerpo = encodeURIComponent(
-        `Nombre: ${nombre}\nCorreo de contacto: ${correo}\n\nMensaje:\n${comentario}`
-      );
+      // Reemplaza esta URL con tu enlace real de Formspree:
+      const endpointFormspree = 'https://formspree.io/f/xjyrvnel';
 
-      window.location.href = `mailto:ortizmartinezjhonestiven1@gmail.com?subject=${asunto}&body=${cuerpo}`;
-      formComentario.reset();
+      try {
+        const respuesta = await fetch(endpointFormspree, {
+          method: 'POST',
+          body: new FormData(formComentario),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (respuesta.ok) {
+          alert('¡Mensaje enviado! Llegó directamente a mi correo.');
+          formComentario.reset();
+        } else {
+          alert('No se pudo enviar. Verifica tu código de Formspree.');
+        }
+      } catch {
+        alert('Error de conexión al intentar enviar el mensaje.');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
     });
   }
-});
