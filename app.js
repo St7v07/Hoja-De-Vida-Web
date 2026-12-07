@@ -61,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         await audio.play();
         actualizarBotonAudio(true);
       } catch {
-        // Si el navegador bloquea el autoplay inicial, inicia en el primer toque o clic del usuario
         actualizarBotonAudio(false);
         const desbloquearEnInteraccion = async () => {
           try {
@@ -99,6 +98,25 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (err) {
         alert('No se pudo reproducir medios/musica.mp3: ' + err.message);
       }
+    });
+  }
+
+  // 4. ENVÍO DIRECTO DE COMENTARIO AL CORREO (SIN DEPENDER DE SERVIDORES EXTERNOS)
+  const formComentario = document.getElementById('formComentario');
+  if (formComentario) {
+    formComentario.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const comentario = document.getElementById('comentario').value.trim();
+
+      const asunto = encodeURIComponent(`Nuevo comentario en Portafolio Web de ${nombre}`);
+      const cuerpo = encodeURIComponent(
+        `Nombre: ${nombre}\nCorreo de contacto: ${correo}\n\nMensaje:\n${comentario}`
+      );
+
+      window.location.href = `mailto:ortizmartinezjhonestiven1@gmail.com?subject=${asunto}&body=${cuerpo}`;
+      formComentario.reset();
     });
   }
 });
