@@ -49,11 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.volume = controlVolumen ? parseFloat(controlVolumen.value) : 0.45;
 
     const actualizarBotonAudio = (reproduciendo) => {
-      if (reproduciendo) {
-        btnAudio.innerHTML = '🔊 <span>Sonando</span>';
-      } else {
-        btnAudio.innerHTML = '🔇 <span>Activar música</span>';
-      }
+      btnAudio.innerHTML = reproduciendo
+        ? '🔊 <span>Sonando</span>'
+        : '🔇 <span>Activar música</span>';
     };
 
     const iniciarAudioAutomatico = async () => {
@@ -68,9 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             actualizarBotonAudio(true);
             document.removeEventListener('click', desbloquearEnInteraccion);
             document.removeEventListener('touchstart', desbloquearEnInteraccion);
-          } catch {
-            // El usuario puede pulsar el botón manualmente
-          }
+          } catch {}
         };
         document.addEventListener('click', desbloquearEnInteraccion, { once: true });
         document.addEventListener('touchstart', desbloquearEnInteraccion, { once: true });
@@ -101,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. ENVÍO DIRECTO DE COMENTARIO AL CORREO SIN ABRIR OUTLOOK
+  // 4. ENVÍO DIRECTO POR FORMSPREE (SIN OUTLOOK)
   const formComentario = document.getElementById('formComentario');
   if (formComentario) {
     formComentario.addEventListener('submit', async (e) => {
@@ -111,8 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
       boton.disabled = true;
       boton.textContent = 'Enviando mensaje...';
 
-      // Reemplaza esta URL con tu enlace real de Formspree:
-      const endpointFormspree = 'https://formspree.io/f/xjyrvnel';
+      // PEGA AQUÍ TU ENLACE REAL DE FORMSPREE:
+      const endpointFormspree = 'https://formspree.io/f/TU_CODIGO_AQUI';
 
       try {
         const respuesta = await fetch(endpointFormspree, {
@@ -125,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
           alert('¡Mensaje enviado! Llegó directamente a mi correo.');
           formComentario.reset();
         } else {
-          alert('No se pudo enviar. Verifica tu código de Formspree.');
+          alert('No se pudo enviar. Asegúrate de reemplazar TU_CODIGO_AQUI por tu enlace de Formspree.');
         }
       } catch {
         alert('Error de conexión al intentar enviar el mensaje.');
@@ -135,3 +131,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+});
