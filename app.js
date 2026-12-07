@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
       boton.textContent = 'Enviando mensaje...';
 
       // PEGA AQUÍ TU ENLACE REAL DE FORMSPREE:
-      const endpointFormspree = 'https://formspree.io/f/TU_CODIGO_AQUI';
+      const endpointFormspree = 'https://formspree.io/f/xjyrvnel';
 
       try {
         const respuesta = await fetch(endpointFormspree, {
