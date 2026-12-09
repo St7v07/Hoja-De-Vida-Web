@@ -331,9 +331,9 @@ body {
 }
 
 .btn-volver-seccion {
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 7px;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--neon-brillo);
@@ -533,7 +533,7 @@ body {
   background: rgba(168, 85, 247, 0.16);
   color: var(--neon-brillo);
   border: 1px solid rgba(168, 85, 247, 0.4);
-  padding: 0.4rem 0.75rem;
+  padding: 0.42rem 0.8rem;
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -622,17 +622,17 @@ body {
   text-decoration: underline;
 }
 
-/* --- Modal Visor de Proyecto con Botón Volver --- */
+/* --- Modal Visor de Proyecto con Vista Previa de GitHub Pages --- */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 5, 12, 0.85);
+  background: rgba(7, 5, 12, 0.88);
   backdrop-filter: blur(8px);
   z-index: 2000;
   display: none;
   justify-content: center;
   align-items: center;
-  padding: 1.2rem;
+  padding: 1rem;
 }
 
 .modal-overlay.abierto {
@@ -645,8 +645,12 @@ body {
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(168, 85, 247, 0.28);
   border-radius: 14px;
   width: 100%;
-  max-width: 620px;
-  padding: 1.5rem;
+  max-width: 920px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  overflow-y: auto;
 }
 
 .modal-barra-superior {
@@ -655,21 +659,39 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.2rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
   border-bottom: 1px solid var(--borde);
 }
 
 .modal-cuerpo h3 {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: #ffffff;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 .modal-cuerpo p {
   color: var(--texto-suave);
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin-bottom: 0.9rem;
+}
+
+.iframe-wrapper {
+  width: 100%;
+  height: 58vh;
+  min-height: 360px;
+  border: 1px solid var(--neon-morado);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.iframe-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 /* --- Botones Flotantes de Navegación --- */
@@ -813,6 +835,11 @@ footer {
   .lista-repos li {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .iframe-wrapper {
+    height: 50vh;
+    min-height: 280px;
   }
 
   .cursor-glow,
