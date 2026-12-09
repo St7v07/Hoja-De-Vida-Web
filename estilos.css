@@ -200,7 +200,7 @@ body {
 .contenedor {
   max-width: 980px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 3.5rem;
+  padding: 1.5rem 1.25rem 4.5rem;
 }
 
 /* --- Hero y Foto --- */
@@ -295,6 +295,7 @@ body {
   gap: 0.45rem;
   cursor: pointer;
   border: none;
+  font-family: inherit;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
@@ -319,6 +320,31 @@ body {
 .btn-primario:hover {
   box-shadow: 0 6px 24px rgba(168, 85, 247, 0.6);
   transform: translateY(-2px);
+}
+
+/* --- Botones de Retorno por Sección --- */
+.grupo-botones-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-volver-seccion {
+  padding: 0.45rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--neon-brillo);
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-volver-seccion:hover {
+  background: rgba(168, 85, 247, 0.25);
+  transform: translateY(-1px);
 }
 
 /* --- Secciones y Acordeones --- */
@@ -487,21 +513,49 @@ body {
 .card-proyecto p {
   font-size: 0.87rem;
   color: var(--texto-suave);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
 }
 
 .card-proyecto p strong {
   color: var(--neon-brillo);
 }
 
-.card-proyecto a {
+.acciones-proyecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--borde);
+}
+
+.btn-abrir-proyecto {
+  background: rgba(168, 85, 247, 0.16);
   color: var(--neon-brillo);
-  font-size: 0.88rem;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-abrir-proyecto:hover {
+  background: var(--neon-morado);
+  color: #ffffff;
+}
+
+.link-externo {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-.card-proyecto a:hover {
+.link-externo:hover {
+  color: var(--neon-brillo);
   text-decoration: underline;
 }
 
@@ -549,16 +603,104 @@ body {
   border-radius: 4px;
 }
 
-.lista-repos a {
+.acciones-lista {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.acciones-lista a {
   color: var(--neon-brillo);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   white-space: nowrap;
 }
 
-.lista-repos a:hover {
+.acciones-lista a:hover {
   text-decoration: underline;
+}
+
+/* --- Modal Visor de Proyecto con Botón Volver --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 5, 12, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 1.2rem;
+}
+
+.modal-overlay.abierto {
+  display: flex;
+}
+
+.modal-caja {
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--neon-morado);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(168, 85, 247, 0.28);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 620px;
+  padding: 1.5rem;
+}
+
+.modal-barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.modal-cuerpo h3 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+}
+
+.modal-cuerpo p {
+  color: var(--texto-suave);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* --- Botones Flotantes de Navegación --- */
+.nav-flotante {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1500;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.btn-flotante {
+  background: rgba(17, 13, 29, 0.94);
+  color: var(--neon-brillo);
+  border: 1px solid var(--neon-morado);
+  padding: 0.55rem 0.95rem;
+  border-radius: 25px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), 0 0 12px rgba(168, 85, 247, 0.28);
+  transition: transform 0.18s, background 0.18s, color 0.18s;
+}
+
+.btn-flotante:hover {
+  background: var(--neon-morado);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* --- Formulario y Footer --- */
@@ -608,7 +750,7 @@ body {
 
 footer {
   text-align: center;
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 4.2rem;
   border-top: 1px solid var(--borde);
   color: var(--texto-suave);
   font-size: 0.9rem;
