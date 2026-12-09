@@ -29,10 +29,9 @@
         </button>
         <ul class="dropdown-menu" id="dropdownMenu">
           <li><a href="#destacados">⭐ Proyectos Destacados</a></li>
-          <li><a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">🎵 Base-De-Datos-v2</a></li>
-          <li><a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">🧮 Calculadora-Avanzada-v2</a></li>
-          <li><a href="https://github.com/St7v07/Base-De-Datos" target="_blank">🗄️ Base-De-Datos</a></li>
-          <li><a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">📝 Mi-Primer-Formulario</a></li>
+          <li><a href="#repositorios">📋 Todos los Repositorios</a></li>
+          <li><a href="#contacto">💬 Enviar Comentario</a></li>
+          <li><a href="#descargar-cv">📄 Descargar CV PDF</a></li>
         </ul>
       </li>
 
@@ -40,7 +39,7 @@
       <li><a href="#descargar-cv">CV PDF</a></li>
     </ul>
 
-    <!-- Control de Sonido (Reproducción automática + control manual) -->
+    <!-- Control de Sonido -->
     <div class="audio-player">
       <button id="btnAudio" class="btn-audio" type="button" title="Reproducir o pausar música">
         🔊 <span id="textoAudio">Sonando</span>
@@ -84,8 +83,13 @@
 
     <!-- SECCIÓN 2: SUBSECCIONES DESPLEGABLES -->
     <section id="perfil" class="seccion">
-      <h2>📌 Perfil Profesional, Stack y Formación</h2>
-      <p class="sub-instruccion">Haz clic en cada bloque para desplegar o contraer los detalles:</p>
+      <div class="encabezado-flex">
+        <div>
+          <h2>📌 Perfil Profesional, Stack y Formación</h2>
+          <p class="sub-instruccion">Haz clic en cada bloque para desplegar o contraer los detalles:</p>
+        </div>
+        <a href="#inicio" class="btn-volver-seccion">↑ Volver a Inicio</a>
+      </div>
 
       <div class="acordeon-grupo">
         <details class="acordeon-item" open>
@@ -164,11 +168,14 @@
       <div class="encabezado-flex">
         <div>
           <h2>📂 Portafolio de Repositorios en GitHub</h2>
-          <p class="sub-instruccion">Cada proyecto destaca su arquitectura, lenguaje y propósito técnico.</p>
+          <p class="sub-instruccion">Abre cualquier proyecto para ver su ficha técnica y devolverte fácilmente al portafolio.</p>
         </div>
-        <a href="https://github.com/St7v07?tab=repositories" target="_blank" class="btn-red">
-          Ver perfil completo (@St7v07) ↗
-        </a>
+        <div class="grupo-botones-nav">
+          <a href="#inicio" class="btn-volver-seccion">↑ Inicio</a>
+          <a href="https://github.com/St7v07?tab=repositories" target="_blank" class="btn-red">
+            Perfil GitHub (@St7v07) ↗
+          </a>
+        </div>
       </div>
 
       <div id="destacados" class="subseccion-caja">
@@ -180,7 +187,19 @@
               <h4>Base-De-Datos-v2</h4>
               <p><strong>Lo destacado:</strong> Integra servidor backend en Flask con persistencia en SQLite mediante SQLAlchemy para gestionar pistas de audio, álbumes y reproducción dinámica en tiempo real.</p>
             </div>
-            <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">Explorar código →</a>
+            <div class="acciones-proyecto">
+              <button
+                type="button"
+                class="btn-abrir-proyecto"
+                data-titulo="Base-De-Datos-v2 (Music Streaming App)"
+                data-tech="Python • Flask • SQLAlchemy • SQLite • HTML/CSS"
+                data-desc="Aplicación web Full Stack para gestión y reproducción de catálogos musicales. Incluye rutas dinámicas en Flask, modelo relacional en SQLite y carga de carátulas y pistas de audio."
+                data-repo="https://github.com/St7v07/Base-De-Datos-v2"
+              >
+                👁️ Abrir Proyecto
+              </button>
+              <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank" class="link-externo">GitHub ↗</a>
+            </div>
           </article>
 
           <article class="card-proyecto">
@@ -189,7 +208,19 @@
               <h4>Calculadora-Avanzada-v2</h4>
               <p><strong>Lo destacado:</strong> Transforma 20 retos de lógica matemática en una suite web interactiva con validación instantánea en el navegador y manipulación limpia del DOM sin recargar.</p>
             </div>
-            <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">Explorar código →</a>
+            <div class="acciones-proyecto">
+              <button
+                type="button"
+                class="btn-abrir-proyecto"
+                data-titulo="Calculadora-Avanzada-v2"
+                data-tech="JavaScript ES6 • HTML5 • CSS3"
+                data-desc="Suite matemática interactiva que resuelve operaciones aritméticas y algoritmos lógicos con validación de entradas en tiempo real y actualización dinámica del DOM."
+                data-repo="https://github.com/St7v07/Calculadora-Avanzada-v2"
+              >
+                👁️ Abrir Proyecto
+              </button>
+              <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank" class="link-externo">GitHub ↗</a>
+            </div>
           </article>
 
           <article class="card-proyecto">
@@ -198,7 +229,19 @@
               <h4>Base-De-Datos</h4>
               <p><strong>Lo destacado:</strong> Implementa modelos relacionales normalizados, claves foráneas y consultas complejas compatibles con MySQL, SQLite, PostgreSQL y SQL Server.</p>
             </div>
-            <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">Explorar código →</a>
+            <div class="acciones-proyecto">
+              <button
+                type="button"
+                class="btn-abrir-proyecto"
+                data-titulo="Base-De-Datos (Modelado Relacional SQL)"
+                data-tech="TSQL • SQLite • MySQL • PostgreSQL"
+                data-desc="Diseño de esquemas relacionales normalizados, scripts DDL/DML, integridad referencial con claves primarias y foráneas, y consultas estructuradas multi-motor."
+                data-repo="https://github.com/St7v07/Base-De-Datos"
+              >
+                👁️ Abrir Proyecto
+              </button>
+              <a href="https://github.com/St7v07/Base-De-Datos" target="_blank" class="link-externo">GitHub ↗</a>
+            </div>
           </article>
 
           <article class="card-proyecto">
@@ -207,7 +250,19 @@
               <h4>Mi-Primer-Formulario</h4>
               <p><strong>Lo destacado:</strong> Estructura captura de datos de clientes y soporte técnico con controles semánticos accesibles, validación nativa y diseño adaptable a pantallas móviles.</p>
             </div>
-            <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">Explorar código →</a>
+            <div class="acciones-proyecto">
+              <button
+                type="button"
+                class="btn-abrir-proyecto"
+                data-titulo="Mi-Primer-Formulario"
+                data-tech="HTML5 Semántico • CSS3 Responsive"
+                data-desc="Formulario web interactivo diseñado para captura de solicitudes técnicas, con validación nativa de campos, estructura accesible y diseño adaptable a celular y PC."
+                data-repo="https://github.com/St7v07/Mi-Primer-Formulario"
+              >
+                👁️ Abrir Proyecto
+              </button>
+              <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank" class="link-externo">GitHub ↗</a>
+            </div>
           </article>
         </div>
       </div>
@@ -224,56 +279,136 @@
                 <strong>Calculadora-Avanzada-v2</strong> <span>(JavaScript)</span>
                 <p>Destaca por su motor de cálculo modular en JavaScript puro y validación inmediata de entradas matemáticas.</p>
               </div>
-              <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Calculadora-Avanzada-v2"
+                  data-tech="JavaScript • HTML5 • CSS3"
+                  data-desc="Calculadora interactiva y suite de ejercicios matemáticos desarrollados con funciones modulares en JavaScript."
+                  data-repo="https://github.com/St7v07/Calculadora-Avanzada-v2"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Calculadora-Avanzada-v2" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Base-De-Datos-v2</strong> <span>(Python / HTML / Flask)</span>
                 <p>Destaca por conectar rutas dinámicas de Flask con base de datos SQLite y carátulas multimedia.</p>
               </div>
-              <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Base-De-Datos-v2"
+                  data-tech="Python • Flask • SQLite"
+                  data-desc="Plataforma web de streaming musical conectada a base de datos relacional SQLite mediante SQLAlchemy."
+                  data-repo="https://github.com/St7v07/Base-De-Datos-v2"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Base-De-Datos-v2" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Base-De-Datos</strong> <span>(TSQL / SQL)</span>
                 <p>Destaca por su estructura relacional completa de tablas, relaciones y consultas analíticas multi-motor.</p>
               </div>
-              <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Base-De-Datos"
+                  data-tech="TSQL • SQLite • MySQL"
+                  data-desc="Scripts de creación de tablas, relaciones y consultas SQL estructuradas."
+                  data-repo="https://github.com/St7v07/Base-De-Datos"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Base-De-Datos" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Calculadora-Avanzada</strong> <span>(Jupyter Notebook / Python)</span>
                 <p>Destaca por el uso de ciclos, condicionales y pruebas unitarias con <code>assert</code> para verificar cada algoritmo.</p>
               </div>
-              <a href="https://github.com/St7v07/Calculadora-Avanzada" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Calculadora-Avanzada"
+                  data-tech="Python • Jupyter Notebook • Google Colab"
+                  data-desc="Cuadernos computacionales con resolución de algoritmos matemáticos verificados con pruebas unitarias assert."
+                  data-repo="https://github.com/St7v07/Calculadora-Avanzada"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Calculadora-Avanzada" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Mi-Primer-Formulario</strong> <span>(HTML / CSS)</span>
                 <p>Destaca por la organización clara de campos de registro, etiquetas accesibles y estilos limpios en CSS.</p>
               </div>
-              <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Mi-Primer-Formulario"
+                  data-tech="HTML5 • CSS3"
+                  data-desc="Formulario web de registro y captura de datos con diseño limpio y validación nativa."
+                  data-repo="https://github.com/St7v07/Mi-Primer-Formulario"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Mi-Primer-Formulario" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Calculadora-De-Compras</strong> <span>(HTML / JavaScript)</span>
                 <p>Destaca por el cálculo automático de subtotales, cantidades y totales sin decimales innecesarios.</p>
               </div>
-              <a href="https://github.com/St7v07/Calculadora-De-Compras" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Calculadora-De-Compras"
+                  data-tech="HTML • CSS • JavaScript"
+                  data-desc="Herramienta web interactiva para calcular presupuestos y totales de compras en tiempo real."
+                  data-repo="https://github.com/St7v07/Calculadora-De-Compras"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Calculadora-De-Compras" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Mi-Segundo-Sitio-Web</strong> <span>(HTML / CSS)</span>
                 <p>Destaca por la evolución en distribución de contenedores, tipografía y jerarquía visual entre secciones.</p>
               </div>
-              <a href="https://github.com/St7v07/Mi-Segundo-Sitio-Web" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Mi-Segundo-Sitio-Web"
+                  data-tech="HTML5 • CSS3"
+                  data-desc="Maquetación web estructurada por secciones con diseño visual mejorado y navegación interna."
+                  data-repo="https://github.com/St7v07/Mi-Segundo-Sitio-Web"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Mi-Segundo-Sitio-Web" target="_blank">GitHub ↗</a>
+              </div>
             </li>
             <li>
               <div>
                 <strong>Mi-Primer-Sitio-Web</strong> <span>(HTML)</span>
                 <p>Destaca como base fundamental de etiquetado semántico HTML5 y estructuración ordenada de documentos web.</p>
               </div>
-              <a href="https://github.com/St7v07/Mi-Primer-Sitio-Web" target="_blank">GitHub ↗</a>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="btn-mini-ver btn-abrir-proyecto"
+                  data-titulo="Mi-Primer-Sitio-Web"
+                  data-tech="HTML5"
+                  data-desc="Primer proyecto web con estructura semántica base, encabezados, listas y enlaces."
+                  data-repo="https://github.com/St7v07/Mi-Primer-Sitio-Web"
+                >Ver aquí</button>
+                <a href="https://github.com/St7v07/Mi-Primer-Sitio-Web" target="_blank">GitHub ↗</a>
+              </div>
             </li>
           </ul>
         </div>
@@ -282,8 +417,13 @@
 
     <!-- SECCIÓN 4: FORMULARIO DE COMENTARIOS DIRECTO AL CORREO -->
     <section id="contacto" class="seccion">
-      <h2>💬 Déjame un Comentario o Mensaje</h2>
-      <p class="sub-instruccion">Al enviar el formulario, se abrirá tu correo listo para enviarme el mensaje directo a <strong>ortizmartinezjhonestiven1@gmail.com</strong>.</p>
+      <div class="encabezado-flex">
+        <div>
+          <h2>💬 Déjame un Comentario o Mensaje</h2>
+          <p class="sub-instruccion">Al enviar el formulario, llegará una copia directa a <strong>ortizmartinezjhonestiven1@gmail.com</strong>.</p>
+        </div>
+        <a href="#inicio" class="btn-volver-seccion">↑ Volver a Inicio</a>
+      </div>
 
       <form id="formComentario" class="formulario-contacto">
         <div class="campo">
@@ -309,22 +449,57 @@
     <section id="descargar-cv" class="seccion seccion-final">
       <h2>📄 Hoja de Vida en Formato PDF</h2>
       <p class="sub-instruccion">Descarga mi currículum vitae completo listo para imprimir o archivar.</p>
-      <a href="documentos/HV_Jhon_Estiven_Ortiz.pdf" download="HV_Jhon_Estiven_Ortiz.pdf" class="btn-primario btn-descarga">
-        ⬇️ Descargar Hoja de Vida (PDF)
-      </a>
+      <div class="redes-grid">
+        <a href="documentos/HV_Jhon_Estiven_Ortiz.pdf" download="HV_Jhon_Estiven_Ortiz.pdf" class="btn-primario btn-descarga">
+          ⬇️ Descargar Hoja de Vida (PDF)
+        </a>
+        <a href="#inicio" class="btn-red">↑ Volver arriba</a>
+      </div>
     </section>
   </main>
 
+  <!-- VISOR MODAL DE PROYECTO CON BOTÓN DE RETORNO AL PORTAFOLIO -->
+  <div id="modalProyecto" class="modal-overlay" aria-hidden="true">
+    <div class="modal-caja">
+      <div class="modal-barra-superior">
+        <button type="button" id="btnVolverModal" class="btn-primario">
+          ← Volver al Portafolio
+        </button>
+        <a id="modalLinkGithub" href="#" target="_blank" class="btn-red">
+          Ver código en GitHub ↗
+        </a>
+      </div>
+
+      <div class="modal-cuerpo">
+        <span id="modalTech" class="tag">Tecnologías</span>
+        <h3 id="modalTitulo">Nombre del Proyecto</h3>
+        <p id="modalDesc">Descripción detallada del proyecto seleccionado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTONES FLOTANTES DE NAVEGACIÓN RÁPIDA -->
+  <div class="nav-flotante">
+    <button type="button" id="btnAtrasHistorial" class="btn-flotante" title="Volver a la vista anterior">
+      ← Atrás
+    </button>
+    <a href="#inicio" class="btn-flotante" title="Subir al inicio de la página">
+      ↑ Inicio
+    </a>
+  </div>
+
   <footer>
     <div class="footer-redes">
+      <a href="#inicio">Inicio</a> •
+      <a href="#perfil">Perfil</a> •
+      <a href="#repositorios">Repositorios</a> •
       <a href="https://github.com/St7v07" target="_blank">GitHub</a> •
       <a href="https://www.linkedin.com/in/estiven-ortiz-611318416" target="_blank">LinkedIn</a> •
-      <a href="https://www.instagram.com/st7v_07_" target="_blank">Instagram</a> •
-      <a href="mailto:ortizmartinezjhonestiven1@gmail.com">Correo</a>
+      <a href="https://www.instagram.com/st7v_07_" target="_blank">Instagram</a>
     </div>
     <p>Jhon Estiven Ortiz Martínez (@St7v07) • Girardot, Cundinamarca, Colombia</p>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
