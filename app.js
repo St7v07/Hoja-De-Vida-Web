@@ -40,13 +40,16 @@ document.addEventListener('DOMContentLoaded', () => {
     btnMenu.addEventListener('click', () => navLinks.classList.toggle('activo'));
   }
 
-  // 3. VISOR DE PROYECTO CON BOTÓN "VOLVER AL PORTAFOLIO" Y BOTÓN ATRÁS
+  // 3. VISOR DE PROYECTO CON VISTA PREVIA EN VIVO DE GITHUB PAGES
   const modalProyecto = document.getElementById('modalProyecto');
   const btnVolverModal = document.getElementById('btnVolverModal');
   const modalTitulo = document.getElementById('modalTitulo');
   const modalTech = document.getElementById('modalTech');
   const modalDesc = document.getElementById('modalDesc');
   const modalLinkGithub = document.getElementById('modalLinkGithub');
+  const modalLinkLive = document.getElementById('modalLinkLive');
+  const contenedorIframe = document.getElementById('contenedorIframe');
+  const modalIframe = document.getElementById('modalIframe');
   const btnAtrasHistorial = document.getElementById('btnAtrasHistorial');
 
   const cerrarModalProyecto = () => {
@@ -54,15 +57,31 @@ document.addEventListener('DOMContentLoaded', () => {
       modalProyecto.classList.remove('abierto');
       modalProyecto.setAttribute('aria-hidden', 'true');
     }
+    if (modalIframe) {
+      modalIframe.src = '';
+    }
   };
 
   document.querySelectorAll('.btn-abrir-proyecto').forEach((boton) => {
     boton.addEventListener('click', () => {
       if (!modalProyecto) return;
+
+      const urlLive = boton.dataset.live || '';
       modalTitulo.textContent = boton.dataset.titulo || 'Proyecto';
       modalTech.textContent = boton.dataset.tech || 'Tecnologías';
       modalDesc.textContent = boton.dataset.desc || '';
       modalLinkGithub.href = boton.dataset.repo || 'https://github.com/St7v07';
+
+      if (urlLive && contenedorIframe && modalIframe && modalLinkLive) {
+        modalIframe.src = urlLive;
+        contenedorIframe.style.display = 'block';
+        modalLinkLive.href = urlLive;
+        modalLinkLive.style.display = 'inline-flex';
+      } else if (contenedorIframe && modalIframe && modalLinkLive) {
+        modalIframe.src = '';
+        contenedorIframe.style.display = 'none';
+        modalLinkLive.style.display = 'none';
+      }
 
       modalProyecto.classList.add('abierto');
       modalProyecto.setAttribute('aria-hidden', 'false');
