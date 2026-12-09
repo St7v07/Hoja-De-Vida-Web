@@ -40,7 +40,62 @@ document.addEventListener('DOMContentLoaded', () => {
     btnMenu.addEventListener('click', () => navLinks.classList.toggle('activo'));
   }
 
-  // 3. REPRODUCCIÓN AUTOMÁTICA DE MÚSICA AL ABRIR LA PÁGINA
+  // 3. VISOR DE PROYECTO CON BOTÓN "VOLVER AL PORTAFOLIO" Y BOTÓN ATRÁS
+  const modalProyecto = document.getElementById('modalProyecto');
+  const btnVolverModal = document.getElementById('btnVolverModal');
+  const modalTitulo = document.getElementById('modalTitulo');
+  const modalTech = document.getElementById('modalTech');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalLinkGithub = document.getElementById('modalLinkGithub');
+  const btnAtrasHistorial = document.getElementById('btnAtrasHistorial');
+
+  const cerrarModalProyecto = () => {
+    if (modalProyecto) {
+      modalProyecto.classList.remove('abierto');
+      modalProyecto.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  document.querySelectorAll('.btn-abrir-proyecto').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      if (!modalProyecto) return;
+      modalTitulo.textContent = boton.dataset.titulo || 'Proyecto';
+      modalTech.textContent = boton.dataset.tech || 'Tecnologías';
+      modalDesc.textContent = boton.dataset.desc || '';
+      modalLinkGithub.href = boton.dataset.repo || 'https://github.com/St7v07';
+
+      modalProyecto.classList.add('abierto');
+      modalProyecto.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  if (btnVolverModal) {
+    btnVolverModal.addEventListener('click', cerrarModalProyecto);
+  }
+
+  if (modalProyecto) {
+    modalProyecto.addEventListener('click', (e) => {
+      if (e.target === modalProyecto) cerrarModalProyecto();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModalProyecto();
+  });
+
+  if (btnAtrasHistorial) {
+    btnAtrasHistorial.addEventListener('click', () => {
+      if (modalProyecto && modalProyecto.classList.contains('abierto')) {
+        cerrarModalProyecto();
+      } else if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  // 4. REPRODUCCIÓN AUTOMÁTICA DE MÚSICA AL ABRIR LA PÁGINA
   const audio = document.getElementById('audioFondo');
   const btnAudio = document.getElementById('btnAudio');
   const controlVolumen = document.getElementById('controlVolumen');
@@ -97,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. ENVÍO DIRECTO POR FORMSPREE (https://formspree.io/f/xjyrvnel)
+  // 5. ENVÍO DIRECTO POR FORMSPREE (https://formspree.io/f/xjyrvnel)
   const formComentario = document.getElementById('formComentario');
   if (formComentario) {
     formComentario.addEventListener('submit', async (e) => {
@@ -121,7 +176,9 @@ document.addEventListener('DOMContentLoaded', () => {
           formComentario.reset();
         } else {
           const datosError = await respuesta.json().catch(() => ({}));
-          const detalle = datosError.errors ? datosError.errors.map(err => err.message).join(', ') : 'Verifica que tu formulario esté activo en Formspree.';
+          const detalle = datosError.errors
+            ? datosError.errors.map((err) => err.message).join(', ')
+            : 'Verifica que tu formulario esté activo en Formspree.';
           alert('No se pudo enviar: ' + detalle);
         }
       } catch {
